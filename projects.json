@@ -1,0 +1,18 @@
+[
+  {
+    "title": "최자로드 맛집 지도",
+    "description": "최자로드에 나온 국내 맛집을 장난감 같은 3D 지도에서 찾아보세요. 팬이 만든 비공식 지도예요.",
+    "date": "2026-12",
+    "url": "https://hys7628.github.io/choiza-road-map/",
+    "image": "images/choiza-road-map.jpg",
+    "button": "지도 열기"
+  },
+  {
+    "title": "픽셀 크리스마스",
+    "description": "어릴 적 TV 속 친구들이 모인 거실을 코드로 한 픽셀씩 그린 비상업적 팬아트예요.",
+    "date": "2026-11",
+    "url": "https://www.instagram.com/gaebaeksiu/reel/DgUU-tTB85c/",
+    "image": "images/pixel-christmas.jpg",
+    "button": "영상 보기"
+  }
+]

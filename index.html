@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaebaeksiu가 만든 것들</title>
+<meta name="description" content="AI 공부하는 개백수가 바이브코딩으로 만든 홈페이지 모음">
+<meta property="og:title" content="gaebaeksiu가 만든 것들">
+<meta property="og:description" content="AI 공부하는 개백수가 바이브코딩으로 만든 홈페이지 모음">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hys7628.github.io/">
+<meta property="og:image" content="https://hys7628.github.io/images/choiza-road-map.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d6b45'/><path d='M8 11l5 5-5 5M16 22h8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    --bg: #e9f1ea; --card: #ffffff; --ink: #16231b; --sub: #52635a; --line: #cddbd0;
+    --accent: #1d6b45; --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111a15; --card: #1a2620; --ink: #eaf3ec; --sub: #a3b5a9; --line: #2d3d34;
+      --accent: #7fd6a4; --on-accent: #0e1a13;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 40px 16px 48px; }
+  header { padding: 0 4px 28px; }
+  .who { margin: 0 0 6px; color: var(--accent); font-weight: 700; }
+  h1 { margin: 0; font-size: clamp(28px, 8.4vw, 38px); line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+  .intro { margin: 12px 0 0; color: var(--sub); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .item {
+    display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--card); color: inherit; text-decoration: none; transition: border-color .15s;
+  }
+  .item:hover { border-color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--line); }
+  .text { padding: 16px 18px 18px; }
+  .item h2 { margin: 0; font-size: 20px; line-height: 1.4; letter-spacing: -.02em; }
+  .item p { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .go { padding: 9px 16px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; }
+  time { color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; }
+  footer { margin-top: 32px; text-align: center; }
+  footer a { display: inline-block; padding: 10px 14px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="who">gaebaeksiu</p>
+    <h1>AI 공부하는 개백수가 만든 것들</h1>
+    <p class="intro">AI와 대화하며 바이브코딩으로 만든 홈페이지를 모아둡니다.</p>
+  </header>
+  <main>
+    <ul id="list"></ul>
+    <p id="error" hidden>목록을 불러오지 못했어요. 새로고침해 주세요.</p>
+    <noscript><a href="https://hys7628.github.io/choiza-road-map/">최자로드 맛집 지도 열기</a></noscript>
+  </main>
+  <footer><a href="https://www.instagram.com/gaebaeksiu/">인스타그램에서 제작 영상 보기</a></footer>
+</div>
+<script>
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props)
+    node.append(...children)
+    return node
+  }
+  fetch('projects.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+    .then((projects) => {
+      projects.sort((a, b) => b.date.localeCompare(a.date)) // 최신 작품이 위로
+      document.getElementById('list').append(...projects.map((p, i) =>
+        el('li', {}, el('a', { className: 'item', href: p.url },
+          ...(p.image ? [el('img', { src: p.image, alt: '', width: 960, height: 540, loading: i ? 'lazy' : 'eager' })] : []),
+          el('div', { className: 'text' },
+            el('h2', { textContent: p.title }),
+            el('p', { textContent: p.description }),
+            el('div', { className: 'row' },
+              el('span', { className: 'go', textContent: p.button || '홈페이지 열기' }),
+              el('time', { dateTime: p.date, textContent: p.date.replace('-', '.') })))))))
+    })
+    .catch(() => { document.getElementById('error').hidden = false })
+</script>
+</body>
+</html>
