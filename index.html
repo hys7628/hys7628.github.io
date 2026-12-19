@@ -10,84 +10,143 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hys7628.github.io/">
 <meta property="og:image" content="https://hys7628.github.io/images/choiza-road-map.jpg">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#5bb8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@500;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d6b45'/><path d='M8 11l5 5-5 5M16 22h8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
-  :root {
-    --bg: #e9f1ea; --card: #ffffff; --ink: #16231b; --sub: #52635a; --line: #cddbd0;
-    --accent: #1d6b45; --on-accent: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111a15; --card: #1a2620; --ink: #eaf3ec; --sub: #a3b5a9; --line: #2d3d34;
-      --accent: #7fd6a4; --on-accent: #0e1a13;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%;
-  }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 40px 16px 48px; }
-  header { padding: 0 4px 28px; }
-  .who { margin: 0 0 6px; color: var(--accent); font-weight: 700; }
-  h1 { margin: 0; font-size: clamp(28px, 8.4vw, 38px); line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
-  .intro { margin: 12px 0 0; color: var(--sub); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .item {
-    display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
-    background: var(--card); color: inherit; text-decoration: none; transition: border-color .15s;
-  }
-  .item:hover { border-color: var(--accent); }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--line); }
-  .text { padding: 16px 18px 18px; }
-  .item h2 { margin: 0; font-size: 20px; line-height: 1.4; letter-spacing: -.02em; }
-  .item p { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-  .go { padding: 9px 16px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; }
-  time { color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; }
-  footer { margin-top: 32px; text-align: center; }
-  footer a { display: inline-block; padding: 10px 14px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2{text-wrap:balance;font-weight:inherit}
+p{text-wrap:pretty}
+img{display:block;width:100%;height:auto;object-fit:cover}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:root{--out:cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}.head,.tag{transition-duration:200ms!important}}
+:root{--sky:#5bb8f0;--ink:#1b2340;--wall:#fff6e6;--shade:#e8d8bd;--roof:#7fd3a0;--frame:#fff;--soft:#5d5646;--shut:#dde5ef;--slat:#c3cfde;--roll:cubic-bezier(.32,.72,0,1)}
+body{background:var(--sky);color:var(--ink);font:500 16px/1.6 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+::selection{background:var(--ink);color:#fff}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:8px}
+main{width:min(94vw,880px);margin:auto;padding-top:26px}
+.sign{width:fit-content;max-width:92%;margin:0 auto;padding:16px 24px 14px;border-radius:14px;background:#d63c2c;color:#fff;text-align:center;box-shadow:0 8px 18px rgb(20 50 90/22%)}
+h1{font:400 clamp(27px,7.6vw,50px)/1.2 "Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+.posts{display:flex;justify-content:space-between;width:min(60%,420px);height:26px;margin:auto}
+.posts i{width:10px;background:var(--ink)}
+.roof{height:24px;margin:0 -8px;border-radius:8px 8px 0 0;background:var(--roof);box-shadow:inset 0 -7px 0 #5fb883}
+.block{background:var(--wall);padding:22px 14px 0;box-shadow:inset -14px 0 0 var(--shade)}
+ol{display:grid;gap:22px;padding-right:12px}
+/* 한 층 = 작품 하나. 차양은 늘 보이고 그 아래가 셔터처럼 열리고 닫힌다 */
+.floor{position:relative;border:6px solid var(--frame);border-radius:8px;background:var(--frame);box-shadow:0 0 0 2px var(--shade),0 7px 0 1px var(--shade)}
+.awn{position:absolute;z-index:1;left:-12px;right:-12px;top:-14px;height:22px;border-radius:5px 5px 11px 11px;background:repeating-linear-gradient(90deg,var(--tone) 0 16px,#fff 16px 32px);box-shadow:0 4px 5px rgb(20 30 60/18%);pointer-events:none}
+h2{font:inherit}
+.head{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;min-height:78px;padding:18px 12px 11px 14px;border:0;border-radius:3px;background:var(--shut) repeating-linear-gradient(transparent 0 11px,var(--slat) 11px 13px);text-align:left;cursor:pointer;transition:background-color 200ms ease}
+.name{font:400 clamp(21px,5.9vw,28px)/1.25 "Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.01em}
+.tag{justify-self:start;display:inline-block;margin:-2px -6px;padding:2px 6px;border-radius:6px;background:var(--shut);transition:background-color 200ms ease}
+.meta{grid-column:1;font-weight:700;font-size:14px;line-height:1.4;color:#444d60}
+.knob{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;transition:transform 160ms var(--out)}
+.knob svg{transition:transform 240ms var(--roll)}
+.head:active .knob{transform:scale(.96)}
+.open .head,.open .tag{background-color:#fff1bd}
+.open .head{background-image:none}
+.open .knob svg{transform:rotate(180deg)}
+.panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 200ms var(--roll),visibility 200ms}
+.open .panel{grid-template-rows:1fr;visibility:visible;transition-duration:280ms}
+.in{min-height:0;overflow:hidden;background:var(--wall)}
+.win{position:relative;overflow:hidden;background:#26304f}
+.win img{aspect-ratio:16/9}
+.win::after{content:"";position:absolute;inset:0;background:var(--shut) repeating-linear-gradient(transparent 0 11px,var(--slat) 11px 13px);border-bottom:6px solid #8d9bb0;transition:transform 200ms var(--roll)}
+.open .win::after{transform:translateY(-101%);transition-duration:280ms}
+.text{padding:14px 14px 18px}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:transform 160ms var(--out)}
+.go:active{transform:scale(.97)}
+.ground{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-top:32px;padding:18px 18px 0 0;border-top:10px solid var(--roof)}
+.empty{max-width:280px}
+.empty div{height:84px;border:6px solid var(--frame);border-radius:6px;background:repeating-linear-gradient(#cfd8e6 0 8px,#b7c3d6 8px 11px);box-shadow:0 0 0 2px var(--shade),0 7px 0 1px var(--shade)}
+.empty p{margin:16px 0;font:400 17px/1.3 "Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--soft)}
+.door{display:grid;place-items:center;width:128px;height:156px;padding:12px;border-radius:12px 12px 0 0;background:#2d6cc4;color:#fff;text-align:center;text-decoration:none;font:400 18px/1.35 "Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;box-shadow:0 0 0 6px var(--frame)}
+.street{height:210px;background:linear-gradient(#d9dde6 0 26px,#646a78 26px)}
+.street::after{content:"";display:block;height:6px;transform:translateY(74px);background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 76px)}
+@media (hover:hover) and (pointer:fine){.head:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+@media (min-width:760px){
+ .block{padding:32px 34px 0;box-shadow:inset -26px 0 0 var(--shade)}
+ ol{padding-right:26px;gap:26px}.ground{padding-right:44px}
+ .head{min-height:84px;padding:20px 18px 12px 20px}
+ .in{display:grid;grid-template-columns:1.55fr 1fr;align-items:center}
+ .in.plain{display:block}
+ .text{padding:20px 24px}
+}
+/* 목록을 읽는 동안 아래쪽이 튀지 않게 자리를 잡아 둔다 */
+ol[hidden]{display:none}
+ol:empty{min-height:560px}
+#error,noscript{display:block;padding:8px 12px 8px 0}
+#error[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <p class="who">gaebaeksiu</p>
-    <h1>AI 공부하는 개백수가 만든 것들</h1>
-    <p class="intro">AI와 대화하며 바이브코딩으로 만든 홈페이지를 모아둡니다.</p>
-  </header>
-  <main>
-    <ul id="list"></ul>
+<main>
+  <div class="sign"><h1>AI 공부하는 개백수가 만든 것들</h1></div>
+  <div class="posts" aria-hidden="true"><i></i><i></i></div>
+  <div class="roof"></div>
+  <div class="block">
+    <ol id="list"></ol>
     <p id="error" hidden>목록을 불러오지 못했어요. 새로고침해 주세요.</p>
     <noscript><a href="https://hys7628.github.io/choiza-road-map/">최자로드 맛집 지도 열기</a></noscript>
-  </main>
-  <footer><a href="https://www.instagram.com/gaebaeksiu/">인스타그램에서 제작 영상 보기</a></footer>
-</div>
+    <div class="ground">
+      <div class="empty"><div></div><p>다음 작품 입주 준비 중</p></div>
+      <a class="door" href="https://www.instagram.com/gaebaeksiu/">인스타그램 구경 가기</a>
+    </div>
+  </div>
+</main>
+<div class="street"></div>
 <script>
+  const TONES = ['#5a3fc0', '#a01c2e', '#0b6e5f', '#8a4a12', '#1f4fa8', '#7c2472', '#33632a', '#b03d2a']
+  const list = document.getElementById('list')
   const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props)
     node.append(...children)
     return node
   }
+  const icon = (size, path) => {
+    const box = document.createElement('template')
+    box.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
+    return box.content
+  }
+  // 한 층 = 작품 하나. 최신 작품만 열어 두고 나머지는 닫아 이름이 한눈에 들어오게 한다
+  const floor = (p, i, all) => {
+    const open = i === 0
+    const head = el('button', { className: 'head', type: 'button' },
+      el('span', { className: 'name tag', textContent: p.title }),
+      el('span', { className: 'meta tag' }, p.kind ? `${p.kind} · ` : '', el('time', { dateTime: p.date, textContent: p.date.replace('-', '.') })),
+      el('span', { className: 'knob' }, icon(22, 'M5 8l5 5 5-5')))
+    head.setAttribute('aria-expanded', open)
+    head.setAttribute('aria-controls', `p${i}`)
+    const li = el('li', { className: open ? 'floor open' : 'floor' },
+      el('span', { className: 'awn' }),
+      el('h2', {}, head),
+      el('div', { className: 'panel', id: `p${i}` },
+        el('div', { className: p.image ? 'in' : 'in plain' },
+          ...(p.image ? [el('div', { className: 'win' }, el('img', { src: p.image, alt: '', width: 960, height: 540 }))] : []),
+          el('div', { className: 'text' },
+            el('p', { textContent: p.description }),
+            el('a', { className: 'go', href: p.url }, p.button || '홈페이지 열기', icon(18, 'M4 10h12M11 5l5 5-5 5'))))))
+    // 색을 안 적으면 오래된 순서로 정해, 새 작품이 들어와도 기존 작품의 색이 바뀌지 않는다
+    li.style.setProperty('--tone', p.tone || TONES[(all.length - 1 - i) % TONES.length])
+    head.addEventListener('click', () => head.setAttribute('aria-expanded', li.classList.toggle('open')))
+    return li
+  }
   fetch('projects.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
     .then((projects) => {
-      projects.sort((a, b) => b.date.localeCompare(a.date)) // 최신 작품이 위로
-      document.getElementById('list').append(...projects.map((p, i) =>
-        el('li', {}, el('a', { className: 'item', href: p.url },
-          ...(p.image ? [el('img', { src: p.image, alt: '', width: 960, height: 540, loading: i ? 'lazy' : 'eager' })] : []),
-          el('div', { className: 'text' },
-            el('h2', { textContent: p.title }),
-            el('p', { textContent: p.description }),
-            el('div', { className: 'row' },
-              el('span', { className: 'go', textContent: p.button || '홈페이지 열기' }),
-              el('time', { dateTime: p.date, textContent: p.date.replace('-', '.') })))))))
+      projects.sort((a, b) => b.date.localeCompare(a.date)) // 최신 작품이 위층으로
+      list.append(...projects.map(floor))
     })
-    .catch(() => { document.getElementById('error').hidden = false })
+    .catch(() => { list.hidden = true; document.getElementById('error').hidden = false })
 </script>
 </body>
 </html>
