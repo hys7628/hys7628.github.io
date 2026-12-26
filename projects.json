@@ -1,5 +1,15 @@
 [
   {
+    "title": "마츠다 부장 맛집 지도",
+    "description": "마츠다 부장님이 영상에서 다녀간 오사카 맛집 20곳을 지도에서 찾아보세요. 팬이 만든 비공식 지도예요.",
+    "date": "2026-12",
+    "url": "https://matsuda-map.vercel.app",
+    "image": "images/matsuda-map.jpg",
+    "button": "지도 열기",
+    "kind": "지도",
+    "tone": "#8a4a12"
+  },
+  {
     "title": "최자로드 맛집 지도",
     "description": "최자로드에 나온 국내 맛집을 장난감 같은 3D 지도에서 찾아보세요. 팬이 만든 비공식 지도예요.",
     "date": "2026-12",
